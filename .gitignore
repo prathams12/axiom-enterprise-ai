@@ -1,0 +1,115 @@
+# ========================================
+# Python
+# ========================================
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# ========================================
+# Virtual environments
+# ========================================
+
+.venv/
+venv/
+env/
+
+# ========================================
+# Environment variables and credentials
+# ========================================
+
+.env
+.env.*
+!.env.example
+
+secrets/
+credentials/
+*.pem
+*.key
+
+# ========================================
+# Testing and code quality
+# ========================================
+
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ========================================
+# Application logs
+# ========================================
+
+logs/
+*.log
+
+# ========================================
+# AI models and embeddings
+# ========================================
+
+models/
+embeddings/
+vector_store/
+.cache/
+*.safetensors
+*.gguf
+*.onnx
+
+# ========================================
+# Application data
+# ========================================
+
+/data/raw/
+/data/processed/
+/data/uploads/
+/data/private/
+
+# ========================================
+# Databases and persistent storage
+# ========================================
+
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+
+/storage/
+/volumes/
+
+# ========================================
+# Generated outputs
+# ========================================
+
+/reports/generated/
+/exports/
+/artifacts/
+
+# ========================================
+# IDE and operating system
+# ========================================
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========================================
+# Frontend
+# ========================================
+
+node_modules/
+.next/
+
+# ========================================
+# Temporary files
+# ========================================
+
+*.tmp
+*.bak
+temp/
