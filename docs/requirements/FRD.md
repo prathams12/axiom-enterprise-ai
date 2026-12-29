@@ -317,3 +317,317 @@ Related requirements: FR-CHK-014
 - Then the relationships shall remain available
 - And the relevant prerequisites and warnings shall be
   recoverable together with the procedure
+
+  ## 8. M05 — Embedding and Indexing
+
+### 8.1 Objective
+
+Convert validated enterprise content into searchable
+representations while maintaining consistency,
+traceability and document access restrictions.
+
+### 8.2 Functional Requirements
+
+| ID | Requirement | Priority | Business Objective |
+|---|---|---|---|
+| FR-IDX-001 | The system shall generate vector representations for eligible document chunks. | Must | BO-001 |
+| FR-IDX-002 | The system shall generate searchable lexical representations for eligible content. | Must | BO-001 |
+| FR-IDX-003 | The system shall support configurable embedding models. | Must | BO-005 |
+| FR-IDX-004 | The system shall record the embedding model identifier and revision associated with each index. | Must | BO-005 |
+| FR-IDX-005 | The system shall validate embedding dimensions and reject invalid vector values. | Must | BO-005 |
+| FR-IDX-006 | The system shall support batch embedding generation. | Must | BO-001 |
+| FR-IDX-007 | The system shall support incremental indexing of newly added or modified content. | Must | BO-008 |
+| FR-IDX-008 | The system shall exclude deleted documents from active search indexes. | Must | BO-007 |
+| FR-IDX-009 | The system shall preserve authorization metadata across searchable representations. | Must | BO-007 |
+| FR-IDX-010 | The system shall maintain traceability between indexed representations and source chunks. | Must | BO-005 |
+| FR-IDX-011 | The system shall support controlled reindexing following embedding model changes. | Must | BO-008 |
+| FR-IDX-012 | The system shall prevent incompatible query and document embedding models from being combined. | Must | BO-005 |
+| FR-IDX-013 | The system shall validate index completeness before activating a replacement index. | Must | BO-005 |
+| FR-IDX-014 | The system shall retain the previous valid index when replacement indexing fails. | Must | BO-008 |
+| FR-IDX-015 | The system shall expose indexing progress and failure information to authorized operators. | Must | BO-005 |
+| FR-IDX-016 | The system shall support rebuilding searchable indexes from retained source information. | Must | BO-005 |
+| FR-IDX-017 | The system shall support configurable vector storage optimization. | Should | BO-001 |
+| FR-IDX-018 | The system shall detect inconsistencies between document records and active indexes. | Must | BO-005 |
+
+### 8.3 Acceptance Scenarios
+
+#### AC-IDX-001 — Successful Indexing
+
+Related requirements: FR-IDX-001, FR-IDX-002, FR-IDX-010
+
+- Given a validated document containing eligible chunks
+- When indexing completes successfully
+- Then each eligible chunk shall have the required searchable representations
+- And each representation shall reference its original chunk
+
+#### AC-IDX-002 — Model Incompatibility
+
+Related requirements: FR-IDX-004, FR-IDX-005, FR-IDX-012
+
+- Given an index generated using a specific embedding model
+- When an incompatible query embedding is submitted
+- Then the system shall reject the incompatible search
+- And record the incompatibility reason
+
+#### AC-IDX-003 — Incremental Indexing
+
+Related requirements: FR-IDX-007, FR-IDX-010
+
+- Given an indexed document collection
+- When a single document is modified
+- Then the affected content shall be reprocessed
+- And unchanged content shall remain available
+- And obsolete representations shall be excluded
+
+#### AC-IDX-004 — Failed Index Replacement
+
+Related requirements: FR-IDX-013, FR-IDX-014
+
+- Given an existing valid index
+- When a replacement index fails validation
+- Then the replacement shall remain inactive
+- And the previous valid index shall remain available
+- And indexing failure details shall be recorded
+
+## 9. M06 — Hybrid Retrieval
+
+### 9.1 Objective
+
+Retrieve relevant, authorized and temporally applicable
+evidence using complementary lexical and semantic
+retrieval capabilities.
+
+### 9.2 Functional Requirements
+
+| ID | Requirement | Priority | Business Objective |
+|---|---|---|---|
+| FR-RET-001 | The system shall retrieve authorized document passages using natural language queries. | Must | BO-002 |
+| FR-RET-002 | The system shall support lexical retrieval for exact terms, identifiers and technical expressions. | Must | BO-001 |
+| FR-RET-003 | The system shall support semantic retrieval based on query meaning. | Must | BO-002 |
+| FR-RET-004 | The system shall combine lexical and semantic retrieval rankings. | Must | BO-005 |
+| FR-RET-005 | The system shall support configurable retrieval candidate counts. | Must | BO-001 |
+| FR-RET-006 | The system shall remove duplicate retrieval candidates before context construction. | Must | BO-005 |
+| FR-RET-007 | The system shall support secondary relevance ranking of retrieved candidates. | Should | BO-005 |
+| FR-RET-008 | The system shall enforce authorization restrictions before selecting retrieval candidates. | Must | BO-007 |
+| FR-RET-009 | The system shall support filtering by document type, department, language and revision. | Must | BO-002 |
+| FR-RET-010 | The system shall retrieve document revisions applicable to the requested effective date. | Must | BO-008 |
+| FR-RET-011 | The system shall support retrieval across English and Japanese content. | Must | BO-006 |
+| FR-RET-012 | The system shall support retrieval of associated parent sections and neighboring passages. | Should | BO-005 |
+| FR-RET-013 | The system shall preserve source references for all retrieved evidence. | Must | BO-005 |
+| FR-RET-014 | The system shall detect insufficient supporting evidence using configurable evaluation criteria. | Must | BO-005 |
+| FR-RET-015 | The system shall identify conflicting applicable evidence for further verification. | Must | BO-008 |
+| FR-RET-016 | The system shall support query expansion and alternative search formulations. | Should | BO-002 |
+| FR-RET-017 | The system shall support retrieval across multiple authorized documents. | Must | BO-002 |
+| FR-RET-018 | The system shall preserve relationships between retrieved instructions and associated warnings. | Must | BO-005 |
+| FR-RET-019 | The system shall record retrieval configuration and selected evidence identifiers for evaluation. | Must | BO-005 |
+| FR-RET-020 | The system shall report degraded retrieval capability when a required retrieval component is unavailable. | Must | BO-005 |
+
+### 9.3 Acceptance Scenarios
+
+#### AC-RET-001 — Exact Identifier Retrieval
+
+Related requirements: FR-RET-002, FR-RET-004
+
+- Given an indexed manual containing a unique equipment code
+- When an authorized user searches for that code
+- Then the corresponding manual passage shall appear among
+  the configured retrieval candidates
+
+#### AC-RET-002 — Semantic Retrieval
+
+Related requirements: FR-RET-003, FR-RET-004
+
+- Given an indexed document describing credential recovery
+- When a user requests assistance using a paraphrased question
+- Then the relevant recovery instructions shall be retrieved
+- And the original source reference shall be preserved
+
+#### AC-RET-003 — Cross-Language Retrieval
+
+Related requirements: FR-RET-011, FR-RET-013
+
+- Given an English operational manual
+- When an authorized employee asks an equivalent question in Japanese
+- Then relevant English evidence shall be retrieved
+- And its original source location shall remain available
+
+#### AC-RET-004 — Historical Retrieval
+
+Related requirements: FR-RET-009, FR-RET-010
+
+- Given two non-overlapping approved policy revisions
+- When a user requests the policy applicable to a historical date
+- Then the revision valid on that date shall be retrieved
+- And revisions outside the requested period shall be excluded
+
+#### AC-RET-005 — Insufficient Evidence
+
+Related requirements: FR-RET-014, FR-RET-020
+
+- Given a question without sufficient authorized supporting evidence
+- When retrieval completes
+- Then the system shall indicate insufficient evidence
+- And unrelated passages shall not be treated as verified support
+
+## 10. M07 — Query Understanding and Routing
+
+### 10.1 Objective
+
+Determine user intent and select appropriate processing
+capabilities for individual and multi-step business requests.
+
+### 10.2 Functional Requirements
+
+| ID | Requirement | Priority | Business Objective |
+|---|---|---|---|
+| FR-QRY-001 | The system shall accept supported natural language questions in English and Japanese. | Must | BO-006 |
+| FR-QRY-002 | The system shall classify requests into supported business intent categories. | Must | BO-002 |
+| FR-QRY-003 | The system shall distinguish knowledge retrieval, numerical analysis, visual analysis and report generation requests. | Must | BO-003 |
+| FR-QRY-004 | The system shall identify requests requiring multiple processing capabilities. | Must | BO-004 |
+| FR-QRY-005 | The system shall identify relevant entities, dates, departments and business metrics. | Must | BO-003 |
+| FR-QRY-006 | The system shall request clarification when missing information could materially change the result. | Must | BO-005 |
+| FR-QRY-007 | The system shall support decomposition of complex questions into executable subtasks. | Must | BO-004 |
+| FR-QRY-008 | The system shall identify dependencies between subtasks. | Must | BO-005 |
+| FR-QRY-009 | The system shall validate selected processing operations against available capabilities. | Must | BO-005 |
+| FR-QRY-010 | The system shall validate task permissions independently of generated query plans. | Must | BO-007 |
+| FR-QRY-011 | The system shall preserve user-specified filters during query transformation. | Must | BO-005 |
+| FR-QRY-012 | The system shall support context-aware interpretation of follow-up questions. | Must | BO-002 |
+| FR-QRY-013 | The system shall preserve original user intent during query rewriting. | Must | BO-005 |
+| FR-QRY-014 | The system shall identify unsupported requests and explain available alternatives. | Must | BO-002 |
+| FR-QRY-015 | The system shall record routing decisions and selected processing capabilities. | Must | BO-005 |
+| FR-QRY-016 | The system shall prevent execution of invalid or unresolvable query plans. | Must | BO-005 |
+| FR-QRY-017 | The system shall distinguish requests for historical information from requests for current information. | Must | BO-008 |
+| FR-QRY-018 | The system shall support configurable routing strategies and controlled fallback behavior. | Should | BO-001 |
+
+### 10.3 Acceptance Scenarios
+
+#### AC-QRY-001 — Document Question
+
+Related requirements: FR-QRY-002, FR-QRY-003
+
+- Given a request for an existing operational procedure
+- When the query is classified
+- Then the system shall select document retrieval
+- And unrelated analytical operations shall not execute
+
+#### AC-QRY-002 — Structured Data Analysis
+
+Related requirements: FR-QRY-003, FR-QRY-005, FR-QRY-011
+
+- Given a request for monthly procurement expenditure
+- When the reporting period and department are supplied
+- Then the system shall select structured data analysis
+- And preserve the supplied business filters
+
+#### AC-QRY-003 — Multi-Source Analysis
+
+Related requirements: FR-QRY-004, FR-QRY-007, FR-QRY-008
+
+- Given a request to identify purchases exceeding approval limits
+- When the approval rules exist in documents
+- And purchase information exists in structured records
+- Then the system shall select both required capabilities
+- And resolve the applicable policy before applying its threshold
+
+#### AC-QRY-004 — Ambiguous Request
+
+Related requirements: FR-QRY-005, FR-QRY-006
+
+- Given a request for expenditure without a reporting period
+- And no reporting period can be established from authorized context
+- When the request is evaluated
+- Then the system shall request clarification
+- And avoid executing an ambiguous calculation
+
+#### AC-QRY-005 — Invalid Query Plan
+
+Related requirements: FR-QRY-009, FR-QRY-010, FR-QRY-016
+
+- Given a generated query plan containing an unauthorized operation
+- When the plan is validated
+- Then the unauthorized operation shall be rejected
+- And dependent tasks shall not execute using missing results
+- And the rejection shall be recorded
+
+## 11. M08 — LLM Response Generation
+
+### 11.1 Objective
+
+Generate accurate, understandable and traceable
+responses using authorized evidence, validated tool
+outputs and applicable business context.
+
+### 11.2 Functional Requirements
+
+| ID | Requirement | Priority | Business Objective |
+|---|---|---|---|
+| FR-GEN-001 | The system shall generate natural language answers from authorized supporting evidence. | Must | BO-002 |
+| FR-GEN-002 | The system shall support English and Japanese response generation. | Must | BO-006 |
+| FR-GEN-003 | The system shall provide supporting references for enterprise factual claims. | Must | BO-005 |
+| FR-GEN-004 | The system shall distinguish retrieved facts, calculated results and inferred conclusions. | Must | BO-005 |
+| FR-GEN-005 | The system shall identify insufficient evidence and abstain from unsupported factual answers. | Must | BO-005 |
+| FR-GEN-006 | The system shall communicate unresolved contradictions between applicable sources. | Must | BO-008 |
+| FR-GEN-007 | The system shall preserve validated numerical values, currencies and measurement units. | Must | BO-005 |
+| FR-GEN-008 | The system shall support configurable response formats including text, lists, tables and structured outputs. | Must | BO-004 |
+| FR-GEN-009 | The system shall preserve relevant procedural prerequisites and warnings in generated instructions. | Must | BO-005 |
+| FR-GEN-010 | The system shall manage available context capacity without silently removing essential evidence. | Must | BO-005 |
+| FR-GEN-011 | The system shall validate generated source references against authorized evidence. | Must | BO-007 |
+| FR-GEN-012 | The system shall support configurable language model providers. | Should | BO-002 |
+| FR-GEN-013 | The system shall record the model and prompt configuration used for each generation request. | Must | BO-005 |
+| FR-GEN-014 | The system shall support controlled recovery from model timeouts and invalid outputs. | Must | BO-005 |
+| FR-GEN-015 | The system shall prevent unverified partial responses from being presented as completed results. | Must | BO-005 |
+| FR-GEN-016 | The system shall support user-requested summarization of authorized content. | Must | BO-001 |
+| FR-GEN-017 | The system shall support comparison of multiple authorized document revisions. | Should | BO-008 |
+| FR-GEN-018 | The system shall disclose material limitations affecting the reliability of generated answers. | Must | BO-005 |
+| FR-GEN-019 | The system shall support response streaming where applicable verification requirements are satisfied. | Should | BO-001 |
+| FR-GEN-020 | The system shall validate generated factual claims against their cited evidence before final delivery. | Must | BO-005 |
+
+### 11.3 Acceptance Scenarios
+
+#### AC-GEN-001 — Grounded Answer Generation
+
+Related requirements: FR-GEN-001, FR-GEN-003, FR-GEN-020
+
+- Given verified supporting evidence
+- When a factual answer is generated
+- Then the response shall include applicable source references
+- And factual claims shall be checked against supporting evidence
+
+#### AC-GEN-002 — Unsupported Question
+
+Related requirements: FR-GEN-005, FR-GEN-018
+
+- Given insufficient evidence for a requested factual answer
+- When response generation is requested
+- Then the system shall explain the information gap
+- And avoid inventing facts or source references
+
+#### AC-GEN-003 — Numerical Integrity
+
+Related requirements: FR-GEN-004, FR-GEN-007
+
+- Given a verified analytical result of JPY 135000
+- When the result is included in a natural language answer
+- Then the numeric value shall remain unchanged
+- And the correct currency shall be preserved
+- And the result shall be identified as calculated information
+
+#### AC-GEN-004 — Conflicting Evidence
+
+Related requirements: FR-GEN-006, FR-GEN-018
+
+- Given two applicable sources containing unresolved contradictions
+- When the system prepares a response
+- Then the conflict shall be disclosed
+- And the system shall avoid presenting either claim
+  as definitively verified without an approved resolution
+
+#### AC-GEN-005 — Invalid Citation
+
+Related requirements: FR-GEN-011, FR-GEN-020
+
+- Given a generated answer containing an unsupported citation
+- When citation validation is performed
+- Then the unsupported citation shall be rejected
+- And the affected claim shall be corrected or withheld
+- And the validation failure shall be recorded
