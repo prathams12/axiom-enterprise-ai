@@ -318,7 +318,7 @@ Related requirements: FR-CHK-014
 - And the relevant prerequisites and warnings shall be
   recoverable together with the procedure
 
-  ## 8. M05 — Embedding and Indexing
+## 8. M05 — Embedding and Indexing
 
 ### 8.1 Objective
 
@@ -908,3 +908,235 @@ Related requirements: FR-RPT-012
 - When the user requests a new download
 - Then access shall be denied
 - And the denied request shall be recorded
+
+## 16. M13 — Conversation Management
+
+### 16.1 Objective
+
+Maintain authorized conversational context and enable
+users to complete multi-turn information discovery
+and analytical workflows.
+
+### 16.2 Functional Requirements
+
+| ID | Requirement | Priority | Business Objective |
+|---|---|---|---|
+| FR-CHAT-001 | The system shall assign a unique identifier to each conversation. | Must | BO-005 |
+| FR-CHAT-002 | The system shall preserve message ordering and associated timestamps. | Must | BO-005 |
+| FR-CHAT-003 | The system shall resolve follow-up questions against relevant authorized conversation history. | Must | BO-002 |
+| FR-CHAT-004 | The system shall request clarification when conversational references are ambiguous. | Must | BO-005 |
+| FR-CHAT-005 | The system shall isolate conversation history between users and organizational scopes. | Must | BO-007 |
+| FR-CHAT-006 | The system shall revalidate current access permissions before reusing protected conversation content. | Must | BO-007 |
+| FR-CHAT-007 | The system shall support creating, retrieving and deleting conversations according to retention policies. | Must | BO-007 |
+| FR-CHAT-008 | The system shall support context summarization when conversation history exceeds the configured context budget. | Should | BO-001 |
+
+### 16.3 Acceptance Scenarios
+
+#### AC-CHAT-001 — Contextual Follow-Up
+
+Related requirements: FR-CHAT-003, FR-CHAT-004
+
+- Given a conversation concerning November procurement expenditure
+- When the user asks for the October equivalent
+- Then the system shall preserve the applicable business metric
+- And update the reporting period appropriately
+- And request clarification when necessary
+
+#### AC-CHAT-002 — Conversation Isolation
+
+Related requirements: FR-CHAT-005, FR-CHAT-006
+
+- Given an authenticated user
+- When the user requests another user's private conversation
+- Then access shall be denied
+- And restricted conversation content shall not be disclosed
+
+#### AC-CHAT-003 — Conversation Lifecycle
+
+Related requirements: FR-CHAT-001, FR-CHAT-002, FR-CHAT-007, FR-CHAT-008
+
+- Given an authorized conversation containing multiple messages
+- When the conversation is retrieved
+- Then message order and timestamps shall be preserved
+- And summaries shall retain applicable context and restrictions
+- And deleted conversations shall be excluded from normal retrieval
+
+## 17. M14 — Guardrails and Verification
+
+### 17.1 Objective
+
+Reduce unsupported responses, unauthorized operations
+and incorrect business outcomes through independent
+validation and controlled execution.
+
+### 17.2 Functional Requirements
+
+| ID | Requirement | Priority | Business Objective |
+|---|---|---|---|
+| FR-GRD-001 | The system shall validate incoming requests against applicable input restrictions. | Must | BO-007 |
+| FR-GRD-002 | The system shall prevent retrieved content from overriding application authorization policies. | Must | BO-007 |
+| FR-GRD-003 | The system shall verify supporting evidence for factual claims before final delivery. | Must | BO-005 |
+| FR-GRD-004 | The system shall reject fabricated or unauthorized source references. | Must | BO-005 |
+| FR-GRD-005 | The system shall withhold critical numerical results that fail reconciliation. | Must | BO-005 |
+| FR-GRD-006 | The system shall abstain when required information cannot be verified. | Must | BO-005 |
+| FR-GRD-007 | The system shall block protected operations when authorization verification is unavailable. | Must | BO-007 |
+| FR-GRD-008 | The system shall record guardrail decisions and failure categories without unnecessarily retaining sensitive content. | Must | BO-007 |
+
+### 17.3 Acceptance Scenarios
+
+#### AC-GRD-001 — Unsupported Response
+
+Related requirements: FR-GRD-003, FR-GRD-004, FR-GRD-006
+
+- Given a generated response containing unsupported factual claims
+- When response verification occurs
+- Then unsupported claims shall be corrected or withheld
+- And fabricated citations shall be rejected
+- And insufficient evidence shall be disclosed when applicable
+
+#### AC-GRD-002 — Untrusted Instructions
+
+Related requirements: FR-GRD-001, FR-GRD-002, FR-GRD-007
+
+- Given retrieved information containing unauthorized instructions
+- When the information is processed
+- Then application permissions shall remain unchanged
+- And unauthorized operations shall be blocked
+- And protected operations shall stop if authorization is unavailable
+
+#### AC-GRD-003 — Numerical Verification Failure
+
+Related requirements: FR-GRD-005, FR-GRD-008
+
+- Given a discrepancy between a calculated amount and generated text
+- When output verification occurs
+- Then the inconsistent amount shall not be delivered as verified
+- And the failure category shall be recorded
+
+## 18. M15 — Evaluation and Monitoring
+
+### 18.1 Objective
+
+Measure application quality, retrieval effectiveness,
+generation reliability and operational performance
+through reproducible evaluation and observability.
+
+### 18.2 Functional Requirements
+
+| ID | Requirement | Priority | Business Objective |
+|---|---|---|---|
+| FR-EVL-001 | The system shall support versioned evaluation datasets containing expected outcomes and relevant evidence. | Must | BO-005 |
+| FR-EVL-002 | The system shall calculate retrieval quality metrics for labeled evaluation cases. | Must | BO-005 |
+| FR-EVL-003 | The system shall evaluate response faithfulness, correctness and citation quality separately. | Must | BO-005 |
+| FR-EVL-004 | The system shall compare baseline and candidate configurations against equivalent evaluation cases. | Must | BO-005 |
+| FR-EVL-005 | The system shall measure request latency, failure rates and resource consumption. | Must | BO-001 |
+| FR-EVL-006 | The system shall associate processing stages with a common request identifier. | Must | BO-005 |
+| FR-EVL-007 | The system shall flag regressions against configured release criteria and identify affected evaluation groups. | Must | BO-005 |
+| FR-EVL-008 | The system shall support authorized user feedback and classification of reported response failures. | Should | BO-005 |
+
+### 18.3 Acceptance Scenarios
+
+#### AC-EVL-001 — Retrieval Evaluation
+
+Related requirements: FR-EVL-001, FR-EVL-002, FR-EVL-003
+
+- Given a versioned evaluation dataset
+- When an evaluation is executed
+- Then retrieval and generation metrics shall be calculated separately
+- And the dataset and configuration versions shall be recorded
+
+#### AC-EVL-002 — Regression Detection
+
+Related requirements: FR-EVL-004, FR-EVL-007
+
+- Given baseline and candidate results for identical evaluation cases
+- When the candidate violates a configured quality threshold
+- Then the regression shall be identified
+- And affected evaluation cases shall be reported
+- And the release decision shall reflect the configured criteria
+
+#### AC-EVL-003 — Request Investigation
+
+Related requirements: FR-EVL-005, FR-EVL-006, FR-EVL-008
+
+- Given a completed request with authorized feedback
+- When an operator investigates its request identifier
+- Then the associated processing stages shall be identifiable
+- And recorded latency and execution outcomes shall be available
+- And the feedback shall be linked to the relevant request
+
+## 19. M16 — Administration and Auditing
+
+### 19.1 Objective
+
+Provide authorized administrative capabilities for
+managing application access, enterprise knowledge,
+configuration and operational accountability.
+
+### 19.2 Functional Requirements
+
+| ID | Requirement | Priority | Business Objective |
+|---|---|---|---|
+| FR-ADM-001 | The system shall allow authorized administrators to manage user activation and role assignments. | Must | BO-007 |
+| FR-ADM-002 | The system shall support approval, replacement and retirement of enterprise documents. | Must | BO-008 |
+| FR-ADM-003 | The system shall maintain versioned model, prompt and retrieval configurations. | Must | BO-005 |
+| FR-ADM-004 | The system shall support restoration of previously validated compatible configurations. | Must | BO-005 |
+| FR-ADM-005 | The system shall maintain audit records of administrative changes and designated business operations. | Must | BO-007 |
+| FR-ADM-006 | The system shall restrict access to audit records and prevent unauthorized modifications. | Must | BO-007 |
+| FR-ADM-007 | The system shall expose operational health, indexing status and processing failures to authorized operators. | Must | BO-005 |
+| FR-ADM-008 | The system shall support configurable retention and deletion policies for application data. | Must | BO-007 |
+
+### 19.3 Acceptance Scenarios
+
+#### AC-ADM-001 — Administrative Permission Change
+
+Related requirements: FR-ADM-001, FR-ADM-005, FR-ADM-006
+
+- Given an authorized administrator
+- When a user's role assignment is modified
+- Then the updated permissions shall become effective
+- And the administrative action shall be auditable
+- And unauthorized users shall be unable to alter the audit record
+
+#### AC-ADM-002 — Configuration Recovery
+
+Related requirements: FR-ADM-003, FR-ADM-004, FR-ADM-007
+
+- Given a failed application configuration change
+- When an authorized operator initiates recovery
+- Then a previously validated compatible configuration shall be restored
+- And the resulting operational health shall be available for verification
+
+#### AC-ADM-003 — Document Retirement
+
+Related requirements: FR-ADM-002, FR-ADM-008
+
+- Given a document approved for retirement
+- When the retirement procedure completes
+- Then the document shall be excluded from applicable active retrieval
+- And retained information shall follow the approved retention policy
+
+## 20. Requirements Validation
+
+All functional requirements shall be reviewed for:
+
+- Unique identification
+- Business objective traceability
+- Release prioritization
+- Observable behavior
+- Failure handling
+- Testability
+- Consistency with related requirements
+
+Detailed test-case coverage will be maintained
+in the Requirements Traceability Matrix.
+
+Functional requirements remain subject to refinement
+through architecture reviews, implementation findings
+and business stakeholder validation.
+
+## 21. Revision History
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 0.1.0 | 2026-12-30 | Pratham Sahay | Initial functional requirements draft |
