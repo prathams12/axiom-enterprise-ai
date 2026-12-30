@@ -631,3 +631,280 @@ Related requirements: FR-GEN-011, FR-GEN-020
 - Then the unsupported citation shall be rejected
 - And the affected claim shall be corrected or withheld
 - And the validation failure shall be recorded
+
+## 12. M09 — Text-to-SQL and Structured Analytics
+
+### 12.1 Objective
+
+Enable authorized users to retrieve and analyze
+structured enterprise information through natural
+language requests.
+
+### 12.2 Functional Requirements
+
+| ID | Requirement | Priority | Business Objective |
+|---|---|---|---|
+| FR-SQL-001 | The system shall translate supported natural language analytical requests into executable database queries. | Must | BO-003 |
+| FR-SQL-002 | The system shall retrieve only authorized schema information relevant to the request. | Must | BO-007 |
+| FR-SQL-003 | The system shall map business terminology to approved database entities and metric definitions. | Must | BO-005 |
+| FR-SQL-004 | The system shall support filtering, grouping, aggregation and authorized joins. | Must | BO-003 |
+| FR-SQL-005 | The system shall validate generated queries against permitted syntax, operations and database objects before execution. | Must | BO-007 |
+| FR-SQL-006 | The system shall enforce read-only execution for analytical queries. | Must | BO-007 |
+| FR-SQL-007 | The system shall enforce applicable row, column and department access restrictions independently of generated queries. | Must | BO-007 |
+| FR-SQL-008 | The system shall bind user-supplied values through validated query parameters. | Must | BO-007 |
+| FR-SQL-009 | The system shall enforce configurable query execution and result-size limits. | Must | BO-005 |
+| FR-SQL-010 | The system shall request clarification when business metrics or reporting periods are ambiguous. | Must | BO-005 |
+| FR-SQL-011 | The system shall support historical and comparative analytical queries. | Must | BO-003 |
+| FR-SQL-012 | The system shall preserve currency, units, date ranges and aggregation definitions. | Must | BO-005 |
+| FR-SQL-013 | The system shall detect unsupported join relationships and aggregation grain conflicts. | Must | BO-005 |
+| FR-SQL-014 | The system shall distinguish missing data from confirmed zero-value results. | Must | BO-005 |
+| FR-SQL-015 | The system shall independently verify designated critical numerical results before delivery. | Must | BO-005 |
+| FR-SQL-016 | The system shall provide query explanations and calculation lineage to authorized users. | Should | BO-005 |
+
+### 12.3 Acceptance Scenarios
+
+#### AC-SQL-001 — Valid Analytical Request
+
+Related requirements: FR-SQL-001, FR-SQL-004, FR-SQL-012
+
+- Given an approved procurement dataset
+- And a defined expenditure metric
+- When a user requests expenditure for a specified month
+- Then the system shall calculate the requested amount
+- And preserve the reporting period and currency
+- And return supporting calculation information
+
+#### AC-SQL-002 — Unauthorized Database Operation
+
+Related requirements: FR-SQL-005, FR-SQL-006, FR-SQL-007
+
+- Given an analytical request containing an unauthorized operation
+- When the generated query is validated
+- Then the operation shall be rejected
+- And no unauthorized database changes shall occur
+- And the rejection shall be recorded
+
+#### AC-SQL-003 — Missing Data
+
+Related requirements: FR-SQL-014, FR-SQL-015
+
+- Given a reporting period without confirmed data coverage
+- When the user requests total expenditure
+- Then the system shall disclose unavailable data
+- And shall not present an unverified zero amount
+
+#### AC-SQL-004 — Duplicate Aggregation
+
+Related requirements: FR-SQL-013, FR-SQL-015
+
+- Given a purchase associated with multiple detail records
+- When the system calculates total purchase expenditure
+- Then the calculation shall respect the approved aggregation grain
+- And individual purchases shall not be counted repeatedly
+
+## 13. M10 — Multimodal Intelligence
+
+### 13.1 Objective
+
+Enable users to retrieve and interpret information
+contained in visual and mixed-format enterprise content.
+
+### 13.2 Functional Requirements
+
+| ID | Requirement | Priority | Business Objective |
+|---|---|---|---|
+| FR-VIS-001 | The system shall support analysis of authorized image inputs. | Must | BO-002 |
+| FR-VIS-002 | The system shall identify visual content embedded in supported documents. | Must | BO-002 |
+| FR-VIS-003 | The system shall support interpretation of scanned document content. | Must | BO-002 |
+| FR-VIS-004 | The system shall preserve relationships between images, captions and surrounding text. | Must | BO-005 |
+| FR-VIS-005 | The system shall support extraction of nodes and directed relationships from supported flowcharts. | Must | BO-005 |
+| FR-VIS-006 | The system shall identify visible labels, legends, axes and units in supported charts. | Must | BO-005 |
+| FR-VIS-007 | The system shall distinguish exact source values from visually estimated values. | Must | BO-005 |
+| FR-VIS-008 | The system shall prioritize verified underlying data when available for chart interpretation. | Must | BO-005 |
+| FR-VIS-009 | The system shall support questions requiring combined textual and visual evidence. | Must | BO-002 |
+| FR-VIS-010 | The system shall retain source page and visual region references for extracted evidence. | Must | BO-005 |
+| FR-VIS-011 | The system shall identify uncertain visual interpretations and request verification when necessary. | Must | BO-005 |
+| FR-VIS-012 | The system shall preserve authorization restrictions for visual content and derived representations. | Must | BO-007 |
+| FR-VIS-013 | The system shall support visual content comparison across document revisions. | Should | BO-008 |
+| FR-VIS-014 | The system shall support bilingual interpretation of English and Japanese visual content. | Should | BO-006 |
+| FR-VIS-015 | The system shall prevent content embedded in visual inputs from independently authorizing tool execution. | Must | BO-007 |
+
+### 13.3 Acceptance Scenarios
+
+#### AC-VIS-001 — Flowchart Interpretation
+
+Related requirements: FR-VIS-005, FR-VIS-010
+
+- Given a flowchart containing a labeled decision branch
+- When a user asks about the outcome of that decision
+- Then the system shall identify the applicable connection
+- And provide the original visual reference
+
+#### AC-VIS-002 — Chart Interpretation
+
+Related requirements: FR-VIS-006, FR-VIS-007, FR-VIS-008
+
+- Given a chart and its verified underlying dataset
+- When a user requests a numerical value
+- Then the system shall use the verified dataset
+- And preserve the relevant axis, unit and reporting period
+
+#### AC-VIS-003 — Unreadable Visual Evidence
+
+Related requirements: FR-VIS-011
+
+- Given an image containing an ambiguous or unreadable relationship
+- When the system cannot establish the relationship reliably
+- Then the uncertainty shall be disclosed
+- And unsupported relationships shall not be presented as verified
+
+#### AC-VIS-004 — Combined Evidence
+
+Related requirements: FR-VIS-004, FR-VIS-009
+
+- Given a diagram with an explanation on another page
+- When a user requests an explanation of the diagram
+- Then the system shall retrieve the related authorized content
+- And preserve references to both sources
+
+## 14. M11 — Agent Orchestration
+
+### 14.1 Objective
+
+Coordinate approved AI capabilities and enterprise
+tools to complete multi-step business requests within
+defined authorization and operational boundaries.
+
+### 14.2 Functional Requirements
+
+| ID | Requirement | Priority | Business Objective |
+|---|---|---|---|
+| FR-AGT-001 | The system shall maintain an execution plan for supported multi-step requests. | Must | BO-004 |
+| FR-AGT-002 | The system shall select tools from an approved tool registry. | Must | BO-007 |
+| FR-AGT-003 | The system shall validate tool arguments against defined input contracts. | Must | BO-005 |
+| FR-AGT-004 | The system shall verify tool execution permissions independently of model decisions. | Must | BO-007 |
+| FR-AGT-005 | The system shall enforce dependencies between execution steps. | Must | BO-005 |
+| FR-AGT-006 | The system shall maintain execution state and intermediate results. | Must | BO-004 |
+| FR-AGT-007 | The system shall support persistent execution checkpoints. | Should | BO-004 |
+| FR-AGT-008 | The system shall enforce configurable execution budgets and step limits. | Must | BO-005 |
+| FR-AGT-009 | The system shall support bounded retries for eligible failures. | Must | BO-005 |
+| FR-AGT-010 | The system shall prevent duplicate effects during repeated execution of the same approved action. | Must | BO-005 |
+| FR-AGT-011 | The system shall require explicit human authorization for designated consequential actions. | Must | BO-007 |
+| FR-AGT-012 | The system shall invalidate approvals when material action parameters change. | Must | BO-007 |
+| FR-AGT-013 | The system shall validate tool outputs before dependent tasks consume them. | Must | BO-005 |
+| FR-AGT-014 | The system shall support cancellation of ongoing execution where permitted. | Should | BO-004 |
+| FR-AGT-015 | The system shall support approved external tool integrations through standardized interfaces. | Should | BO-002 |
+| FR-AGT-016 | The system shall maintain an auditable record of execution steps and outcomes. | Must | BO-005 |
+| FR-AGT-017 | The system shall support controlled recovery following interrupted execution. | Must | BO-004 |
+| FR-AGT-018 | The system shall prevent repeated unsuccessful execution loops. | Must | BO-005 |
+| FR-AGT-019 | The system shall treat retrieved documents and tool outputs as untrusted evidence rather than authorization instructions. | Must | BO-007 |
+| FR-AGT-020 | The system shall verify the final task outcome before reporting successful completion. | Must | BO-005 |
+
+### 14.3 Acceptance Scenarios
+
+#### AC-AGT-001 — Multi-Step Execution
+
+Related requirements: FR-AGT-001, FR-AGT-005, FR-AGT-020
+
+- Given a request requiring document retrieval and analytics
+- When the execution plan is generated
+- Then necessary dependencies shall be established
+- And required tools shall execute in a valid order
+- And the final outcome shall be verified
+
+#### AC-AGT-002 — Human Approval
+
+Related requirements: FR-AGT-011, FR-AGT-012
+
+- Given a proposed action requiring human approval
+- When approval has not been granted
+- Then execution shall remain blocked
+- And changed action parameters shall require renewed approval
+
+#### AC-AGT-003 — Interrupted Execution
+
+Related requirements: FR-AGT-009, FR-AGT-010, FR-AGT-017
+
+- Given an approved action whose response was interrupted
+- When the system attempts recovery
+- Then the previous execution outcome shall be investigated
+- And completed actions shall not be duplicated
+- And unresolved outcomes shall be escalated
+
+#### AC-AGT-004 — Execution Budget Exhaustion
+
+Related requirements: FR-AGT-008, FR-AGT-018
+
+- Given an execution plan that repeatedly fails
+- When the configured execution budget is exhausted
+- Then the system shall terminate further execution
+- And report the incomplete task
+- And preserve appropriate diagnostic information
+
+## 15. M12 — Automated Report Generation
+
+### 15.1 Objective
+
+Generate structured and verifiable business reports
+using approved enterprise information, validated
+analytical results and supporting evidence.
+
+### 15.2 Functional Requirements
+
+| ID | Requirement | Priority | Business Objective |
+|---|---|---|---|
+| FR-RPT-001 | The system shall generate reports from authorized user requests. | Must | BO-004 |
+| FR-RPT-002 | The system shall support configurable reporting periods and business filters. | Must | BO-003 |
+| FR-RPT-003 | The system shall combine authorized structured and unstructured evidence. | Must | BO-004 |
+| FR-RPT-004 | The system shall support tabular reporting of analytical results. | Must | BO-003 |
+| FR-RPT-005 | The system shall generate charts from validated numerical datasets. | Should | BO-004 |
+| FR-RPT-006 | The system shall support PDF, XLSX and Markdown report exports. | Must | BO-004 |
+| FR-RPT-007 | The system shall preserve numerical accuracy and measurement units across export formats. | Must | BO-005 |
+| FR-RPT-008 | The system shall provide source references for reported factual and numerical information. | Must | BO-005 |
+| FR-RPT-009 | The system shall include the generation timestamp and applicable data snapshot information. | Must | BO-008 |
+| FR-RPT-010 | The system shall reconcile report totals against verified calculation results. | Must | BO-005 |
+| FR-RPT-011 | The system shall disclose incomplete data coverage and material reporting limitations. | Must | BO-005 |
+| FR-RPT-012 | The system shall enforce report access permissions during generation and download. | Must | BO-007 |
+| FR-RPT-013 | The system shall support English and Japanese report generation. | Should | BO-006 |
+| FR-RPT-014 | The system shall maintain report generation history for authorized users. | Should | BO-005 |
+| FR-RPT-015 | The system shall distinguish verified findings from generated recommendations. | Must | BO-005 |
+
+### 15.3 Acceptance Scenarios
+
+#### AC-RPT-001 — Monthly Business Report
+
+Related requirements: FR-RPT-001, FR-RPT-002, FR-RPT-003
+
+- Given an authorized departmental reporting request
+- When the required data is available
+- Then the report shall contain the requested reporting period
+- And preserve the approved department filters
+- And include supporting evidence
+
+#### AC-RPT-002 — Numerical Reconciliation
+
+Related requirements: FR-RPT-007, FR-RPT-010
+
+- Given verified analytical results
+- When a report is generated
+- Then the report totals shall match the verified results
+- And unexplained numerical discrepancies shall prevent final delivery
+
+#### AC-RPT-003 — Incomplete Information
+
+Related requirements: FR-RPT-011
+
+- Given a request containing unavailable reporting periods
+- When the report is prepared
+- Then unavailable information shall be identified
+- And incomplete results shall not be represented as complete
+
+#### AC-RPT-004 — Restricted Report Download
+
+Related requirements: FR-RPT-012
+
+- Given a previously generated report
+- And a user whose access has been revoked
+- When the user requests a new download
+- Then access shall be denied
+- And the denied request shall be recorded
