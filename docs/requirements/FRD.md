@@ -186,13 +186,16 @@ Related requirements: FR-ING-007, FR-ING-010
 
 #### AC-ING-003 — Failed Revision
 
-Related requirements: FR-ING-008, FR-ING-016
+Related requirements: FR-ING-008, FR-ING-016, FR-RET-010
 
 - Given an existing approved document revision
 - When a replacement revision fails processing
-- Then the existing approved revision shall remain available
+- Then the existing revision shall be preserved
 - And the replacement shall be marked as failed
 - And an authorized user shall receive a failure reason
+- And the preserved revision shall remain subject to
+  authorization and effective-date restrictions
+- And an expired revision shall not be presented as current guidance
 
 #### AC-ING-004 — Document Deletion
 
@@ -462,12 +465,22 @@ Related requirements: FR-RET-009, FR-RET-010
 
 #### AC-RET-005 — Insufficient Evidence
 
-Related requirements: FR-RET-014, FR-RET-020
+Related requirements: FR-RET-014
 
 - Given a question without sufficient authorized supporting evidence
-- When retrieval completes
+- When retrieval completes successfully
 - Then the system shall indicate insufficient evidence
 - And unrelated passages shall not be treated as verified support
+
+#### AC-RET-006 — Degraded Retrieval
+
+Related requirements: FR-RET-020
+
+- Given a required retrieval component is unavailable
+- When an authorized user submits a retrieval request
+- Then the system shall identify degraded retrieval capability
+- And the response shall disclose applicable limitations
+- And incomplete retrieval shall not be presented as complete
 
 ## 10. M07 — Query Understanding and Routing
 
